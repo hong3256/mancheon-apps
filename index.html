@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만천초등학교 웹앱 모음</title>
+<meta name="description" content="만천초등학교 교직원이 자주 쓰는 학교 행정·교직원 웹앱 9개를 한 화면에서 바로 열어보는 페이지입니다.">
+<meta name="theme-color" content="#0f7a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root{
+    --green:#0f7a52;
+    --green-d:#0a5c3d;
+    --green-l:#e8f5ee;
+    --ink:#16261f;
+    --ink-2:#4a5b53;
+    --ink-3:#7b8b83;
+    --line:#dfe9e3;
+    --blue:#2a5fa8;
+    --blue-l:#eaf1fb;
+    --card:#ffffff;
+    --shadow:0 1px 2px rgba(16,44,32,.06), 0 6px 18px -8px rgba(16,44,32,.18);
+    --radius:16px;
+  }
+  html, body { margin:0; padding:0; }
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #e6f6ec 0%, rgba(230,246,236,0) 62%),
+      radial-gradient(900px 460px at 100% 0%, #eef4fd 0%, rgba(238,244,253,0) 58%),
+      #f6faf7;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{
+    max-width:1280px;
+    margin:0 auto;
+    padding:clamp(12px,2.2vh,22px) clamp(14px,2.4vw,28px);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap;
+    margin-bottom:clamp(8px,1.4vh,14px);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+  .logo{
+    flex:0 0 auto;
+    width:clamp(38px,5vh,46px); height:clamp(38px,5vh,46px);
+    display:grid; place-items:center;
+    font-size:clamp(20px,2.6vh,24px);
+    background:linear-gradient(160deg,#ffffff,#e7f5ee);
+    border:1px solid #d3e8dd;
+    border-radius:14px;
+    box-shadow:0 4px 12px -6px rgba(15,122,82,.45);
+  }
+  h1{
+    margin:0;
+    font-size:clamp(19px,2.5vh,25px);
+    letter-spacing:-.02em;
+    line-height:1.2;
+  }
+  .sub{
+    margin:3px 0 0;
+    font-size:clamp(11.5px,1.6vh,13.5px);
+    color:var(--ink-2);
+    line-height:1.35;
+  }
+  .tools{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .search{
+    display:flex; align-items:center; gap:6px;
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:0 10px;
+    box-shadow:0 1px 2px rgba(16,44,32,.04);
+    height:40px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search:focus-within{ border-color:#9ed3b8; box-shadow:0 0 0 3px rgba(15,122,82,.12); }
+  .search .mag{ font-size:13px; opacity:.55; }
+  .search input{
+    border:0; outline:0; background:transparent;
+    font:inherit; font-size:13.5px; color:var(--ink);
+    width:min(46vw,220px); height:100%;
+  }
+  .search input::placeholder{ color:#9dada5; }
+  .search button{
+    border:0; background:transparent; cursor:pointer;
+    color:var(--ink-3); font-size:12px; padding:2px 4px; display:none;
+  }
+  .search.has-value button{ display:block; }
+  .ghost{
+    height:40px; padding:0 14px;
+    font:inherit; font-size:13px; font-weight:600;
+    color:var(--green-d);
+    background:#fff; border:1px solid #cfe6db; border-radius:12px;
+    cursor:pointer; white-space:nowrap;
+    transition:background .15s, border-color .15s, transform .1s;
+  }
+  .ghost:hover{ background:var(--green-l); border-color:#a9d8c2; }
+  .ghost:active{ transform:translateY(1px); }
+  .ghost[aria-expanded="true"]{ background:var(--green); border-color:var(--green); color:#fff; }
+
+  /* ---------- chips ---------- */
+  nav.chips{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    margin-bottom:clamp(8px,1.4vh,14px);
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    height:32px; padding:0 13px;
+    font:inherit; font-size:12.5px; font-weight:600;
+    color:var(--ink-2);
+    background:#fff; border:1px solid var(--line); border-radius:999px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .chip b{ font-weight:700; font-size:11.5px; color:var(--ink-3); }
+  .chip:hover{ border-color:#b9dccd; color:var(--green-d); }
+  .chip.active{ background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 12px -6px rgba(15,122,82,.8); }
+  .chip.active b{ color:#d8f0e4; }
+  #result{ margin-left:auto; font-size:12px; color:var(--ink-3); }
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:clamp(10px,1.4vh,14px);
+    align-content:start;
+  }
+  .card{
+    position:relative;
+    display:flex; flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(13px,1.7vh,17px);
+    box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    overflow:hidden;
+  }
+  .card::after{
+    content:""; position:absolute; inset:0 auto 0 0; width:3px;
+    background:linear-gradient(#0f7a52,#4fb98a);
+    opacity:0; transition:opacity .16s;
+  }
+  .card:hover{ transform:translateY(-2px); box-shadow:0 2px 4px rgba(16,44,32,.06), 0 14px 26px -14px rgba(16,44,32,.3); border-color:#cfe6db; }
+  .card:hover::after{ opacity:1; }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .ico{
+    width:clamp(34px,4.4vh,40px); height:clamp(34px,4.4vh,40px);
+    display:grid; place-items:center;
+    font-size:clamp(18px,2.3vh,21px);
+    border-radius:11px;
+    background:var(--green-l);
+    border:1px solid #d5ebe0;
+    flex:0 0 auto;
+  }
+  .badge{
+    font-size:10.5px; font-weight:700; letter-spacing:-.01em;
+    padding:4px 8px; border-radius:999px; white-space:nowrap;
+  }
+  .badge.staff{ color:#0b6a47; background:#e3f5ea; border:1px solid #cbe9d9; }
+  .badge.admin{ color:#254f8f; background:var(--blue-l); border:1px solid #d3e1f7; }
+  .card h2{
+    margin:0 0 5px;
+    font-size:clamp(14px,1.85vh,16px);
+    letter-spacing:-.02em; line-height:1.3;
+  }
+  .desc{
+    margin:0;
+    font-size:clamp(11.5px,1.55vh,12.5px);
+    color:var(--ink-2); line-height:1.5;
+    word-break:keep-all;
+  }
+  .card-body{
+    flex:1 1 auto; min-height:0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:2px 0 10px;
+  }
+  .host{
+    display:block; margin-top:8px;
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    font-size:10px; color:#a6b5ae; letter-spacing:-.01em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .qr-ic{ vertical-align:-2px; margin-right:1px; }
+  .actions{ display:flex; gap:7px; align-items:center; }
+  .open{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    flex:1 1 auto;
+    height:34px; padding:0 12px;
+    font-size:12.5px; font-weight:700; text-decoration:none;
+    color:#fff; background:var(--green);
+    border-radius:10px;
+    transition:background .15s, transform .1s;
+  }
+  .open:hover{ background:var(--green-d); }
+  .open:active{ transform:translateY(1px); }
+  .copy{
+    flex:0 0 auto;
+    height:34px; padding:0 11px;
+    font:inherit; font-size:11.5px; font-weight:600;
+    color:var(--ink-2);
+    background:#f6faf8; border:1px solid var(--line); border-radius:10px;
+    cursor:pointer;
+    transition:all .15s;
+    white-space:nowrap;
+  }
+  .copy:hover{ background:var(--green-l); color:var(--green-d); border-color:#bfe2d2; }
+  .copy.done{ background:#e3f5ea; border-color:#a9d8c2; color:#0b6a47; }
+
+  .empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:56px 16px;
+    color:var(--ink-3);
+    background:#fff; border:1px dashed #d3e3db; border-radius:var(--radius);
+  }
+  .empty strong{ display:block; color:var(--ink-2); font-size:14px; margin-bottom:6px; }
+
+  /* ---------- qr panel ---------- */
+  .backdrop{
+    position:fixed; inset:0; z-index:35;
+    background:rgba(13,40,29,.34);
+    animation:fade .16s ease-out;
+  }
+  .backdrop[hidden]{ display:none; }
+  @keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+  .qrpanel{
+    position:fixed; z-index:40;
+    top:50%; left:50%; transform:translate(-50%,-50%);
+    width:272px; max-width:calc(100vw - 32px);
+    background:#fff; border:1px solid var(--line); border-radius:20px;
+    box-shadow:0 26px 60px -20px rgba(10,30,22,.55);
+    padding:20px 18px 18px; text-align:center;
+    animation:pop .18s ease-out;
+  }
+  @keyframes pop{
+    from{ opacity:0; transform:translate(-50%,-50%) scale(.94); }
+    to{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  }
+  .qr-close{
+    position:absolute; top:9px; right:9px;
+    width:28px; height:28px; display:grid; place-items:center;
+    font:inherit; font-size:13px; line-height:1;
+    color:var(--ink-3); background:#f4f8f6; border:0; border-radius:8px; cursor:pointer;
+    transition:background .15s, color .15s;
+  }
+  .qr-close:hover{ background:#e8f2ec; color:var(--ink-2); }
+  .qrpanel[hidden]{ display:none; }
+  .qrpanel .qr-title{ font-size:12.5px; font-weight:700; margin:0 0 10px; }
+  .qrpanel img{ width:100%; max-width:190px; aspect-ratio:1; display:block; margin:0 auto 10px; border-radius:8px; }
+  .qrpanel .qr-url{
+    display:block;
+    font-size:10.5px; color:var(--ink-3); word-break:break-all; line-height:1.4;
+  }
+  .qrpanel .qr-hint{ font-size:10.5px; color:var(--ink-3); margin:8px 0 0; }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:clamp(10px,1.6vh,16px);
+    padding-top:10px;
+    border-top:1px solid #e4eee8;
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    font-size:11.5px; color:var(--ink-3);
+  }
+  footer b{ color:var(--ink-2); font-weight:600; }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px);
+    background:#123d2d; color:#eaf7f0;
+    font-size:12.5px; font-weight:600;
+    padding:10px 16px; border-radius:999px;
+    box-shadow:0 10px 30px -10px rgba(0,0,0,.5);
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+    z-index:60; white-space:nowrap;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- tablet: 2 columns ---------- */
+  @media (min-width:640px){
+    .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+
+  /* ---------- desktop: single screen, 3 × 3 ---------- */
+  @media (min-width:960px){
+    html, body{ height:100%; }
+    body{ overflow:hidden; }
+    .wrap{
+      height:100dvh;
+      display:flex; flex-direction:column;
+      padding-top:clamp(14px,2vh,20px);
+      padding-bottom:clamp(10px,1.6vh,16px);
+    }
+    header{ flex:0 0 auto; }
+    nav.chips{ flex:0 0 auto; }
+    .grid{
+      flex:1 1 auto;
+      min-height:0;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-rows:repeat(3,minmax(0,1fr));
+    }
+    .card{ min-height:0; padding:clamp(15px,2vh,20px); }
+    .ico{ width:44px; height:44px; font-size:23px; border-radius:12px; }
+    .card-top{ margin-bottom:clamp(9px,1.3vh,13px); }
+    .card h2{ font-size:clamp(15px,1.95vh,17.5px); margin-bottom:6px; }
+    .desc{ font-size:clamp(12px,1.6vh,13.5px); line-height:1.55;
+           display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .card-body{ justify-content:flex-start; padding-bottom:0; }
+    .actions{ padding-top:10px; border-top:1px solid #eff5f1; }
+    .open, .copy{ height:36px; }
+    .open{ font-size:13px; }
+    footer{ flex:0 0 auto; margin-top:clamp(8px,1.2vh,14px); }
+  }
+
+  /* short laptop screens */
+  @media (min-width:960px) and (max-height:760px){
+    .insight{ display:none; }
+    .desc{ font-size:11.5px; }
+    .card{ padding:12px 14px; }
+    .open, .copy{ height:31px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+  @media print{ body{ overflow:visible; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🏫</div>
+      <div>
+        <h1>만천초등학교 웹앱 모음</h1>
+        <p class="sub">자주 쓰는 학교 행정·교직원 웹앱을 한곳에서 바로 열어보세요</p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="search" id="searchBox">
+        <span class="mag" aria-hidden="true">🔍</span>
+        <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">앱 검색</label>
+        <input id="q" type="search" placeholder="앱 이름·기능 검색" autocomplete="off" enterkeyhint="search">
+        <button id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <button class="ghost" id="qrBtn" type="button" aria-expanded="false" aria-controls="qrPanel"><svg class="qr-ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.6h3"/></svg> 이 페이지 QR코드</button>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="앱 분류">
+    <button class="chip active" type="button" data-cat="all" aria-pressed="true">전체 <b>9</b></button>
+    <button class="chip" type="button" data-cat="staff" aria-pressed="false">교직원 공용 <b>4</b></button>
+    <button class="chip" type="button" data-cat="admin" aria-pressed="false">행정·업무 <b>5</b></button>
+    <span id="result" aria-live="polite"></span>
+  </nav>
+
+  <main class="grid" id="grid">
+
+    <article class="card" data-cat="staff" data-text="만천초 회람 서명 회람 서명 전자서명 확인서 인쇄 학교 위치 GPS 성명 검색 교직원 공용">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">✍️</div>
+        <span class="badge staff">교직원 공용</span>
+      </div>
+      <div class="card-body">
+        <h2>만천초 회람 서명</h2>
+        <p class="desc">학교 위치(GPS) 확인 · 성명 검색 전자서명 및 확인서 인쇄</p>
+        <span class="host">hong3256.github.io/mancheon-edu</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/mancheon-edu/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/mancheon-edu/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="staff" data-text="만천초 배움복도 배움 복도 학습 안내 gpt 교직원 공용">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🏫</div>
+        <span class="badge staff">교직원 공용</span>
+      </div>
+      <div class="card-body">
+        <h2>만천초 배움복도 (gpt)</h2>
+        <p class="desc">만천초등학교 배움복도 안내</p>
+        <span class="host">hong3256.github.io/mancheon-learning-hall</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/mancheon-learning-hall/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/mancheon-learning-hall/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="staff" data-text="시설수리 요청 시설 수리 고장 접수 처리 현황 교실 교직원 공용">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🔧</div>
+        <span class="badge staff">교직원 공용</span>
+      </div>
+      <div class="card-body">
+        <h2>시설수리 요청</h2>
+        <p class="desc">교실별 시설 고장 접수 및 처리 현황 확인</p>
+        <span class="host">hong3256.github.io/mancheon-repair</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/mancheon-repair/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/mancheon-repair/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="staff" data-text="교직원 차량현황 차량 현황 차량번호 비상 연락처 조회 주차 교직원 공용">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🚗</div>
+        <span class="badge staff">교직원 공용</span>
+      </div>
+      <div class="card-body">
+        <h2>교직원 차량현황</h2>
+        <p class="desc">차량번호 4자리로 비상 연락처 빠른 조회</p>
+        <span class="host">hong3256.github.io/mancheon-car-status</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/mancheon-car-status/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/mancheon-car-status/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="admin" data-text="엑셀 서식 취합 엑셀 한글표 기간 지정 취합 원본 서식 저장 행정 업무">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">📋</div>
+        <span class="badge admin">행정·업무</span>
+      </div>
+      <div class="card-body">
+        <h2>엑셀 서식 취합</h2>
+        <p class="desc">엑셀·한글표 기간 지정 취합 및 원본 서식 저장</p>
+        <span class="host">hong3256.github.io/excel-gather</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/excel-gather/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/excel-gather/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="admin" data-text="안전보건 자체점검표 산업안전보건 점검 체크리스트 공동 작성 안전 행정 업무">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🛡️</div>
+        <span class="badge admin">행정·업무</span>
+      </div>
+      <div class="card-body">
+        <h2>안전보건 자체점검표</h2>
+        <p class="desc">산업안전보건 점검 체크리스트 공동 작성</p>
+        <span class="host">hong3256.github.io/safety-checklist</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/safety-checklist/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/safety-checklist/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="admin" data-text="국내여비 정산 신청서 국내 출장 숙박비 운임 동승자 정산서 행정 업무">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🧾</div>
+        <span class="badge admin">행정·업무</span>
+      </div>
+      <div class="card-body">
+        <h2>국내여비 정산 신청서</h2>
+        <p class="desc">국내 출장 숙박비·운임·동승자 정산서 작성</p>
+        <span class="host">hong3256.github.io/travel-settlement</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/travel-settlement/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/travel-settlement/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="admin" data-text="관외출장 여비신청서 관외출장 여비 일비 식비 운임 자동 계산 인쇄 행정 업무">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🚄</div>
+        <span class="badge admin">행정·업무</span>
+      </div>
+      <div class="card-body">
+        <h2>관외출장 여비신청서</h2>
+        <p class="desc">관외출장 일비·식비·운임 자동 계산 및 인쇄</p>
+        <span class="host">hong3256.github.io/chuncheon-travel</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/chuncheon-travel/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/chuncheon-travel/">📋 주소 복사</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="admin" data-text="방과후 강사 세금 계산기 늘봄 방과후 강사료 원천징수 자동 계산 세금신고 행정 업무">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">💰</div>
+        <span class="badge admin">행정·업무</span>
+      </div>
+      <div class="card-body">
+        <h2>방과후·강사 세금 계산기</h2>
+        <p class="desc">늘봄·방과후 강사료 원천징수 자동 계산</p>
+        <span class="host">hong3256.github.io/tax-manager</span>
+      </div>
+      <div class="actions">
+        <a class="open" href="https://hong3256.github.io/tax-manager/" target="_blank" rel="noopener noreferrer">바로 열기 ↗</a>
+        <button class="copy" type="button" data-url="https://hong3256.github.io/tax-manager/">📋 주소 복사</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <span><b>만천초등학교</b> · 제작 이진홍 &amp; 피클</span>
+    <span>앱 9개 · 교직원 공용 4 · 행정·업무 5</span>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<div class="qrpanel" id="qrPanel" hidden role="dialog" aria-modal="true" aria-label="이 페이지 QR코드">
+  <button class="qr-close" id="qrClose" type="button" aria-label="닫기">✕</button>
+  <p class="qr-title">휴대폰으로 스캔하세요</p>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKCAIAAAD0S4FSAAAFNElEQVR42u3dy7EUMQxAUYZyBiRCCkROCiRCDGbLqusxekKSfc5+fj19y71Q2a+99xfgRF9dApA3IG9A3oC8AXkD8gZ5A/IG5A3IG5A3IG+QNyBvQN6AvAF5A/KGm63Ii7/9+H7Y5fj981fJ1Xj+3Od3jnznyC+KfOe8/8g9afUGD+eAvAF5A/IG5A3IG+QNyBtobuW9dd40VcR5U01VV6NqSs89afUG5A3yBuQNyBuQNyBvQN4gb2C0VfXBEyeT8vY8q3rnvOs8cTrwvGk5qzd4OAfkDcgbkDcgb0DeIG9A3kBDyyX4LHkzTz2nqexaZ/UG5A3IG5A3yBuQNyBvQN6AvIE3mFr7NLfttRZh4s3qDcgbkDfIG5A3IG9A3oC8AXnDtcqm1qrOTOwp72pEzvGMfKuJ/+9596TVGzycA/IG5A3IG5A3IG+QNyBvoKHEqTX7aX38auTNlt32Wvek1RvkDcgbkDcgb0DegLxB3oC8geZCU2v2S/tbZCIqb5rqtj3P3JNWb5A3IG9A3oC8AXkD8gZ5A/IGmnvtvd9+cd5+WlXy9vHKm6aKXMmq33vbbmpVs3RWb/BwDsgbkDcgb0DegLxB3oC8gYZCU2vPqvYP6zlNlXclq65GlfP+/bzPtXqDh3NA3oC8AXkD8gbkDfIG5A00lLjX2rOeE2AReRNgE/dpq9pNbeJUotUbkDcgb5A3IG9A3oC8AXkD8oarlO21VrXLV88dsybOtJ13JfPuq6orafUGD+eAvAF5A/IG5A3IG+QNyBtoyF5r//Ctek5xRVTteTbxvpp4t1u9wcM5IG9A3oC8AXkD8gZ5A/IGGkrcay1i4pxW5HMnnqdZxS59Vm9A3iBvQN6AvAF5A/IG5A3yBkYrm1q7bd+y2+bS7LX2f76V1Rs8nAPyBuQNyBuQNyBvQN4gb2CckVNrt51NmXedI3qe8drzF1XNaFq9wcM5IG9A3oC8AXkD8gZ5A/IGGlrn/aTz9g/L+87n7dNmrzWrN3g4B+QNyBuQNyBvQN4gb0DeQHOhqbWep17m/aI8PefDqq7GxFm6yOfm3e1Wb/BwDsgbkDcgb0DegLxB3oC8gYbWbT+4ah6u5+99dt45rT3/fSeEAvIG5A3yBuQNyBuQNyBvQN5wlbKptaqd2KpOzMybTJp4jmfVLm5V93PVvWH1Bg/ngLwBeQPyBuQNyBvkDcgbaOi19377xRNPCM3bxyti4g5wPf+jPBOnA63e4OEckDcgb0DegLwBeYO8AXkDDYWm1m7Tcye2idNjPXcmmzgtZ/UGD+eAvAF5A/IG5A3IG5A3yBsYJ3RC6G3nPE7ca+22E0J77lpX9blWb/BwDsgbkDcgb0DegLxB3oC8gYZW3ltPPNcy8trIxNvzO/c81bSnvN878UpavcHDOSBvQN6AvAF5A/IGeQPyBhpaVR/ccw+wvF8U+VZVu5rlneNZNcN32/1s9QYP54C8AXkD8gbkDcgb5A3IG2houQQdVM2HPYt8btVJnVWnuFq9AXkD8gbkDfIG5A3IG5A3IG/gg0yttZB3bmlEzwmwyLRcT3nX2eoNHs4BeQPyBuQNyBuQN8gbkDfQUNnUWtU5nhO/c9WuZj33eMv7j86bpbN6g4dzQN6AvAF5A/IG5A3yBuQNNPTae7/94on7Wj07bx+vyO+N/PsT92nL+1ZV845Wb/BwDsgbkDcgb0DegLxB3oC8gYZCU2uA1RuQNyBvQN4gb0DegLwBeQPyBuQNyBvkDcgbkDcgb0DegLxB3oC8gab+AB91K/+JrcR6AAAAAElFTkSuQmCC" alt="만천초등학교 웹앱 모음 페이지 QR코드" width="330" height="330">
+  <span class="qr-url">https://hong3256.github.io/mancheon-apps/</span>
+  <p class="qr-hint">카메라 앱으로 스캔하면 바로 열립니다</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var grid    = document.getElementById("grid");
+  var cards   = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var chips   = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var input   = document.getElementById("q");
+  var box     = document.getElementById("searchBox");
+  var clearBtn= document.getElementById("clearBtn");
+  var result  = document.getElementById("result");
+  var qrBtn   = document.getElementById("qrBtn");
+  var qrPanel = document.getElementById("qrPanel");
+  var backdrop= document.getElementById("backdrop");
+  var qrClose = document.getElementById("qrClose");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  var state = { cat: "all", q: "" };
+
+  var LABEL = { all: "전체", staff: "교직원 공용", admin: "행정·업무" };
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+  }
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okCat = state.cat === "all" || card.dataset.cat === state.cat;
+      var hay = (card.dataset.text || "").toLowerCase() + " " + card.querySelector("h2").textContent.toLowerCase();
+      var okQ = !q || hay.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+
+    var old = grid.querySelector(".empty");
+    if (old) old.remove();
+    if (shown === 0) {
+      var d = document.createElement("div");
+      d.className = "empty";
+      d.innerHTML = '<strong>해당하는 앱이 없습니다</strong>검색어를 줄이거나 다른 분류를 눌러보세요.';
+      grid.appendChild(d);
+    }
+
+    var base = state.cat === "all" ? "" : LABEL[state.cat] + " ";
+    result.textContent = shown === cards.length && !q
+      ? ""
+      : base + shown + "개 표시 중";
+
+    box.classList.toggle("has-value", input.value.length > 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      state.cat = chip.dataset.cat;
+      apply();
+    });
+  });
+
+  input.addEventListener("input", function () {
+    state.q = input.value;
+    apply();
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { input.value = ""; state.q = ""; apply(); }
+  });
+  clearBtn.addEventListener("click", function () {
+    input.value = ""; state.q = ""; apply(); input.focus();
+  });
+
+  function copyText(text, btn) {
+    function done() {
+      toast("주소를 복사했습니다 ✓");
+      if (btn) {
+        var old = btn.textContent;
+        btn.textContent = "복사됨 ✓";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1500);
+      }
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done();
+      else toast("복사가 안 되면 주소를 길게 눌러 복사해 주세요");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy");
+    if (!btn) return;
+    copyText(btn.dataset.url, btn);
+  });
+
+  // QR panel
+  function setQr(open) {
+    qrPanel.hidden = !open;
+    backdrop.hidden = !open;
+    qrBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { qrClose.focus(); }
+  }
+  qrBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setQr(qrPanel.hidden);
+  });
+  qrClose.addEventListener("click", function () { setQr(false); qrBtn.focus(); });
+  backdrop.addEventListener("click", function () { setQr(false); qrBtn.focus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !qrPanel.hidden) { setQr(false); qrBtn.focus(); }
+  });
+
+  // count chips from the DOM so the numbers can never drift
+  var total = cards.length;
+  var staff = cards.filter(function (c) { return c.dataset.cat === "staff"; }).length;
+  var admin = total - staff;
+  document.querySelector('[data-cat="all"] b').textContent = total;
+  document.querySelector('[data-cat="staff"] b').textContent = staff;
+  document.querySelector('[data-cat="admin"] b').textContent = admin;
+
+  apply();
+})();
+</script>
+</body>
+</html>
