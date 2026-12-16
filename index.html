@@ -86,6 +86,8 @@
     width:min(46vw,220px); height:100%;
   }
   .search input::placeholder{ color:#9dada5; }
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; }
   .search button{
     border:0; background:transparent; cursor:pointer;
     color:var(--ink-3); font-size:12px; padding:2px 4px; display:none;
@@ -183,7 +185,7 @@
   .host{
     display:block; margin-top:8px;
     font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-    font-size:10px; color:#a6b5ae; letter-spacing:-.01em;
+    font-size:10px; color:#7d8d86; letter-spacing:-.01em;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .qr-ic{ vertical-align:-2px; margin-right:1px; }
